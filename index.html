@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0D0F12" />
+  <title>BRO PUMP // DISCIPLINE OS</title>
+  <style>
+    :root {
+      --bg-main: #0D0F12;
+      --bg-card: #151921;
+      --bg-card-alt: #1B202B;
+      --gold: #F5B800;
+      --gold-soft: rgba(245, 184, 0, 0.14);
+      --gold-glow: rgba(245, 184, 0, 0.35);
+      --cyan: #00E5FF;
+      --cyan-soft: rgba(0, 229, 255, 0.14);
+      --cyan-glow: rgba(0, 229, 255, 0.35);
+      --text-main: #F3F6FA;
+      --text-muted: #9AA4B5;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --success: #10B981;
+      --danger: #EF4444;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 15, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      text-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .phase-pill {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .sub-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: 112px;
+    }
+
+    .audio-btn {
+      background: var(--bg-card);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s ease;
+    }
+
+    .audio-btn.active {
+      background: var(--cyan-soft);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .vol-row span {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      width: 78px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.glow-gold {
+      border-color: rgba(245, 184, 0, 0.35);
+      box-shadow: 0 0 20px rgba(245, 184, 0, 0.08);
+    }
+
+    .card.glow-cyan {
+      border-color: rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.08);
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* TODAY FOCUS BANNER */
+    .focus-banner {
+      background: linear-gradient(135deg, rgba(245, 184, 0, 0.14), rgba(0, 229, 255, 0.08));
+      border: 1px solid rgba(245, 184, 0, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .focus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .focus-day {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .focus-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--bg-main);
+      background: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .focus-line {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .focus-line strong {
+      color: var(--cyan);
+    }
+
+    /* DUOLINGO STYLE FIRE STREAK */
+    .streak-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .streak-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .duo-flame-box {
+      position: relative;
+      width: 68px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flame-aura {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 184, 0, 0.55) 0%, rgba(255, 94, 0, 0.18) 60%, transparent 75%);
+      animation: duoAuraPulse 1.6s infinite ease-in-out;
+    }
+
+    .flame-svg {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 64px;
+      transform-origin: bottom center;
+      animation: duoFlameBounce 1.35s infinite ease-in-out;
+      filter: drop-shadow(0 0 12px rgba(245, 184, 0, 0.8));
+    }
+
+    @keyframes duoFlameBounce {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.1) rotate(2.5deg) translateY(-2px); }
+    }
+
+    @keyframes duoAuraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    .streak-count {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .streak-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
+    }
+
+    .freeze-box {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    .freeze-title {
+      font-size: 0.68rem;
+      color: var(--cyan);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .freeze-count {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 2px 0;
+    }
+
+    .mini-btn {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* PRIME LEVEL & STATS GRID */
+    .prime-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, rgba(245, 184, 0, 0.22), rgba(0, 229, 255, 0.22));
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(245, 184, 0, 0.25);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #0B0D10;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin: 8px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-A { color: #10B981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.45); }
+    .grade-B { color: var(--gold); text-shadow: 0 0 10px var(--gold-glow); }
+    .grade-F { color: var(--danger); text-shadow: 0 0 10px rgba(239, 68, 68, 0.45); }
+
+    /* BRO PUMP CHARACTER */
+    .pump-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .pump-svg-box {
+      flex-shrink: 0;
+      width: 108px;
+      height: 126px;
+      background: radial-gradient(circle at 50% 30%, rgba(0, 229, 255, 0.16), #0D0F12 75%);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pump-quote-box {
+      flex: 1;
+    }
+
+    .pump-quote {
+      background: var(--bg-card-alt);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #D99B00);
+      color: #0D0F12;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 14px rgba(245, 184, 0, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* PRAYERS & LOCKED ALARM */
+    .alarm-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 184, 0, 0.12);
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .alarm-time {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .prayer-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .prayer-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .prayer-name {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .prayer-val {
+      color: var(--cyan);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CHART CANVAS */
+    canvas {
+      width: 100%;
+      height: 190px;
+      background: #0B0D10;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    /* HABITS & TASK SECTION */
+    .habit-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      transition: 0.18s ease;
+    }
+
+    .habit-item.done {
+      border-color: rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    .habit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .habit-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .habit-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      min-width: 22px;
+    }
+
+    .habit-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .habit-item.done .habit-label {
+      color: var(--cyan);
+    }
+
+    .habit-pts {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .expand-toggle {
+      background: transparent;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .inline-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .inline-drawer.open {
+      display: block;
+    }
+
+    .sub-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .sub-check-row input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .bonus-box {
+      background: linear-gradient(135deg, rgba(245, 184, 0, 0.12), rgba(21, 25, 33, 0.95));
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      margin: 12px 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #0D0F12;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+      margin-top: 8px;
+    }
+
+    /* SCHEDULE TABS */
+    .split-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .split-tab {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .split-tab.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.15);
+    }
+
+    .day-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .day-card.today-highlight {
+      border-color: var(--gold);
+      background: rgba(245, 184, 0, 0.08);
+    }
+
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .day-card-detail {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .day-card.expanded .day-card-detail {
+      display: block;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(13, 15, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(0, 229, 255, 0.25);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+      background: rgba(245, 184, 0, 0.1);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 16px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0B0D10;
+      color: var(--cyan);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      font-family: monospace;
+      font-size: 0.75rem;
+      margin: 8px 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card-alt);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      z-index: 70;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div>
+      <div class="brand-title">BRO PUMP // DISCIPLINE OS</div>
+      <div class="phase-pill" id="phaseBadge">WARM-UP PHASE (Preparation)</div>
+      <div class="sub-date" id="dateSubtext">Loading date...</div>
+    </div>
+
+    <div class="audio-controls">
+      <button class="audio-btn" id="ambientToggleBtn" onclick="toggleAmbientAudio()">
+        <span id="ambientIcon">🔇</span>
+        <span id="ambientLabel">AMBIENT OFF</span>
+      </button>
+      <div class="vol-row">
+        <span>VOL</span>
+        <input type="range" id="ambientVol" min="0" max="1" step="0.02" value="0.28" oninput="setAmbientVolume(this.value)" />
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toastBox"></div>
+
+  <main class="container">
+    <!-- TODAY'S FOCUS BANNER (VISIBLE ACROSS CORE WORKFLOW) -->
+    <section class="focus-banner" id="todayFocusBanner"></section>
+
+    <!-- 1. HOME SECTION -->
+    <section class="section active" id="sec-home">
+      <!-- DUOLINGO STYLE STREAK + FREEZE -->
+      <div class="card glow-gold">
+        <div class="card-title">
+          <span>STREAK ENGINE</span>
+          <span class="prime-badge" id="primeLevelBadge">⚡ PRIME LEVEL 0</span>
+        </div>
+
+        <div class="streak-hero">
+          <div class="streak-visual">
+            <div class="duo-flame-box">
+              <div class="flame-aura"></div>
+              <svg class="flame-svg" viewBox="0 0 64 76" fill="none">
+                <path d="M35 4C35 4 49 17 49 32C49 36 47.5 40 45 43C47 38 45 31 40 27C41 34 37 40 32 43C29 45 27 49 28 53C23 49 20 42 22 35C15 41 12 50 15 59C18 68 27 72 36 71C48 70 57 60 56 46C55 28 43 13 35 4Z" fill="url(#duoGrad1)"/>
+                <path d="M33 38C33 38 41 45 41 54C41 61 36 66 30 66C24 66 20 61 21 55C22 50 26 47 28 43C29 41 31 39 33 38Z" fill="url(#duoGrad2)"/>
+                <defs>
+                  <linearGradient id="duoGrad1" x1="34" y1="4" x2="34" y2="71" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF078"/>
+                    <stop offset="45%" stop-color="#F5B800"/>
+                    <stop offset="100%" stop-color="#FF5500"/>
+                  </linearGradient>
+                  <linearGradient id="duoGrad2" x1="31" y1="38" x2="31" y2="66" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="60%" stop-color="#FFD000"/>
+                    <stop offset="100%" stop-color="#FF7B00"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <div class="streak-count" id="streakCountVal">0</div>
+              <div class="streak-label">Day Fire Streak</div>
+            </div>
+          </div>
+
+          <div class="freeze-box">
+            <div class="freeze-title">Streak Freeze</div>
+            <div class="freeze-count"><span id="freezeCountVal">2</span> Left</div>
+            <button class="mini-btn" id="useFreezeBtn" onclick="activateStreakFreeze()">USE FREEZE</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-muted);">
+            <span id="primeProgressText">Consecutive Grade A Days: 0 / 30 to Prime Level 1</span>
+            <span id="primePercentText" style="color:var(--gold); font-weight:800;">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="primeProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE & SCORE OVERVIEW -->
+      <div class="card glow-cyan">
+        <div class="card-title">
+          <span>TODAY'S PERFORMANCE</span>
+          <span id="submittedStatusTag" style="font-size:0.7rem; color:var(--gold);">UNSUBMITTED</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="homeScoreVal">0 / 20</div>
+            <div class="stat-lbl">Points</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="homePctVal">0%</div>
+            <div class="stat-lbl">Percentage</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val grade-F" id="homeGradeVal">F</div>
+            <div class="stat-lbl">Grade</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRO PUMP CHARACTER & DEEP VOICE -->
+      <div class="card glow-gold">
+        <div class="card-title">
+          <span>BRO PUMP // COACH</span>
+          <span style="font-size:0.68rem; color:var(--cyan);">TANGAIL OS</span>
+        </div>
+
+        <div class="pump-wrap">
+          <div class="pump-svg-box">
+            <!-- Custom Bro Pump SVG: Muscular athletic build, orange/bronze skin, stylized mask, white glowing eyes, white dumbbell on forehead, teal shorts -->
+            <svg viewBox="0 0 120 140" width="102" height="122" fill="none">
+              <!-- Shoulders & Traps -->
+              <path d="M18 76C22 58 38 52 60 52C82 52 98 58 102 76L95 96H25L18 76Z" fill="#C96A2B" stroke="#0D0F12" stroke-width="2.5"/>
+              <!-- Chest & Abs definition -->
+              <path d="M40 60Q60 72 80 60" stroke="#7E3B10" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="60" y1="66" x2="60" y2="94" stroke="#7E3B10" stroke-width="2"/>
+              <line x1="48" y1="76" x2="72" y2="76" stroke="#7E3B10" stroke-width="2"/>
+              <line x1="49" y1="85" x2="71" y2="85" stroke="#7E3B10" stroke-width="2"/>
+              <!-- Muscular Arms -->
+              <path d="M20 74C10 82 10 98 20 105L29 95Z" fill="#D97736"/>
+              <path d="M100 74C110 82 110 98 100 105L91 95Z" fill="#D97736"/>
+              <!-- Teal Shorts -->
+              <path d="M31 94H89L93 124H64L60 108L56 124H27L31 94Z" fill="#008C9E" stroke="#00E5FF" stroke-width="1.5"/>
+              <!-- Legs -->
+              <rect x="33" y="124" width="18" height="12" rx="4" fill="#C96A2B"/>
+              <rect x="69" y="124" width="18" height="12" rx="4" fill="#C96A2B"/>
+              <!-- Head + Stylized Mask -->
+              <ellipse cx="60" cy="34" rx="22" ry="24" fill="#D97736"/>
+              <path d="M39 27C41 13 50 9 60 9C70 9 79 13 81 27C82 36 78 46 60 49C42 46 38 36 39 27Z" fill="#181D26" stroke="#00E5FF" stroke-width="1.8"/>
+              <!-- White Dumbbell Emblem on Forehead -->
+              <rect x="52" y="17" width="16" height="3" rx="1.5" fill="#FFFFFF"/>
+              <rect x="49" y="14" width="4" height="9" rx="1.5" fill="#FFFFFF"/>
+              <rect x="67" y="14" width="4" height="9" rx="1.5" fill="#FFFFFF"/>
+              <!-- White Glowing Eyes -->
+              <ellipse cx="51" cy="32" rx="5.2" ry="3.2" fill="#FFFFFF"/>
+              <ellipse cx="69" cy="32" rx="5.2" ry="3.2" fill="#FFFFFF"/>
+              <circle cx="51" cy="32" r="3.5" fill="#00E5FF" opacity="0.55"/>
+              <circle cx="69" cy="32" r="3.5" fill="#00E5FF" opacity="0.55"/>
+              <!-- Determined Mouth -->
+              <path d="M51 41H69" stroke="#F5B800" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="pump-quote-box">
+            <div class="pump-quote" id="broPumpQuote">
+              Zero excuses. Warm-up is your forge. Hit every habit and earn your Grade A.
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="speakBroPump()">🔊 SPEAK (DEEP VOICE)</button>
+              <button class="btn-secondary" onclick="activateSoundContext()">⚡ TAP TO ACTIVATE SOUND</button>
+              <button class="btn-secondary" onclick="cycleCoachLine()">↻ NEW LINE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 PRAYERS + LOCKED WAKE-UP ALARM -->
+      <div class="card glow-cyan">
+        <div class="card-title">
+          <span>PRAYERS & WAKE-UP (TANGAIL)</span>
+          <span style="font-size:0.68rem; color:var(--gold);">🔒 LOCKED</span>
+        </div>
+
+        <div class="alarm-banner">
+          <div>
+            <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase;">
+              ⏰ Fixed Wake-Up Alarm (30m Before Fajr)
+            </div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Auto-calculated daily for Tangail</div>
+          </div>
+          <div class="alarm-time" id="lockedWakeTime">--:-- AM</div>
+        </div>
+
+        <div class="prayer-grid" id="prayerTimesGrid"></div>
+      </div>
+
+      <!-- PROGRESS CHART -->
+      <div class="card">
+        <div class="card-title">
+          <span>HABIT SCORE & GRADE GRAPH</span>
+          <span style="font-size:0.68rem; color:var(--text-muted);">RECENT LOGS</span>
+        </div>
+        <canvas id="progressChart" width="600" height="220"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. TASK SECTION (20 HABITS + WEEKEND BONUS + SUBMIT) -->
+    <section class="section" id="sec-task">
+      <div class="card glow-cyan" style="padding:11px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">LIVE BASE SCORE</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--gold);" id="liveTaskScore">0 / 20 PTS</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">PROJECTED GRADE</div>
+            <div style="font-size:1.25rem; font-weight:900;" class="grade-F" id="liveTaskGrade">F (0%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="habitsContainer"></div>
+
+      <!-- WEEKEND BONUS (FRIDAY & SATURDAY ONLY) -->
+      <div class="bonus-box" id="weekendBonusCard"></div>
+
+      <button class="submit-btn" onclick="submitDay()">SUBMIT DAY</button>
+    </section>
+
+    <!-- 3. SCHEDULE SECTION -->
+    <section class="section" id="sec-schedule">
+      <div class="split-switcher">
+        <button class="split-tab active" id="tabStudySplit" onclick="switchScheduleTab('study')">📚 STUDY SCHEDULE (6 BLOCKS)</button>
+        <button class="split-tab" id="tabPhysiqueSplit" onclick="switchScheduleTab('physique')">🏋️ PHYSIQUE & EXERCISES</button>
+      </div>
+      <div id="scheduleContent"></div>
+    </section>
+
+    <!-- 4. SETTINGS SECTION -->
+    <section class="section" id="sec-settings">
+      <div class="card glow-cyan">
+        <div class="card-title"><span>OFFLINE BACKUP & RESTORE (JSON)</span></div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Export your streaks, Prime Level, habits, and submitted logs to move between phones or keep a safe copy.
+        </p>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="exportBackupJSON()">⬇ EXPORT JSON</button>
+          <button class="btn-secondary" onclick="importBackupJSON()">⬆ IMPORT JSON</button>
+          <button class="btn-secondary" onclick="openHomeScreenModal()">📲 ADD TO HOME SCREEN</button>
+        </div>
+        <textarea id="backupTextarea" placeholder="JSON backup appears here when exported, or paste saved JSON here and tap IMPORT JSON..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>GRADING & SYSTEM RULES</span></div>
+        <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;">
+          <li><strong style="color:var(--text-main);">Base Score:</strong> 20 core habits × 1 point = 20 max base points.</li>
+          <li><strong style="color:var(--gold);">Weekend Bonus (Fri & Sat):</strong> Extra chores (Room Cleaning, Laundry) add +1 or +2 points.</li>
+          <li><strong style="color:var(--cyan);">Grades:</strong> Grade A (≥ 90%), Grade B (70% – 89%), Grade F (&lt; 70%).</li>
+          <li><strong style="color:var(--gold);">Prime Level:</strong> Every 30 consecutive days of Grade A unlocks Prime Level +1.</li>
+          <li><strong style="color:var(--cyan);">Midnight Reset:</strong> Automatically resets daily checklist at 12:00 AM.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD TO HOME SCREEN MODAL -->
+  <div class="modal-backdrop" id="a2hsModal" onclick="closeHomeScreenModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="card-title">
+        <span>ADD TO HOME SCREEN GUIDE</span>
+        <button class="mini-btn" onclick="closeHomeScreenModal()">✕ CLOSE</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-main); margin-bottom:10px;">
+        Host this <code>index.html</code> file on GitHub Pages, open the link on your phone browser, and pin it:
+      </p>
+      <div style="font-size:0.8rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
+        <div><strong style="color:var(--cyan);">Android (Chrome):</strong> Tap the <strong>⋮ (3 dots)</strong> menu → select <strong>Add to Home screen</strong> → tap <strong>Add</strong>.</div>
+        <div><strong style="color:var(--gold);">iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon (square with arrow) → scroll down → tap <strong>Add to Home Screen</strong>.</div>
+        <div><strong style="color:var(--cyan);">Offline Usage:</strong> Once loaded, keep the browser tab/data intact; all logs save locally via <code>localStorage</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchSection('home')">
+      <span>🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="nav-task" onclick="switchSection('task')">
+      <span>✅</span>
+      <span>Task</span>
+    </button>
+    <button class="nav-btn" id="nav-schedule" onclick="switchSection('schedule')">
+      <span>📅</span>
+      <span>Schedule</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="switchSection('settings')">
+      <span>⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (20 HABITS, 6-BLOCK STUDY, WORKOUT SPLIT)
+       ========================================================================= */
+    const HABITS_20 = [
+      { id: 1, name: "Fojor Prayer" },
+      { id: 2, name: "Johor Prayer" },
+      { id: 3, name: "Asor Prayer" },
+      { id: 4, name: "Magrib Prayer" },
+      { id: 5, name: "Esha Prayer" },
+      { id: 6, name: "Quran Recitation" },
+      { id: 7, name: "Wudu Before Sleep" },
+      { id: 8, name: "Complete Study Schedule", hasStudyDrawer: true },
+      { id: 9, name: "Skill Learning (Python / AI focus)" },
+      { id: 10, name: "Lemon Water (after morning workout)" },
+      { id: 11, name: "Wash Face Twice Daily (cold water after school, face wash at night)" },
+      { id: 12, name: "Night Icing (after night face wash)" },
+      { id: 13, name: "Drink 2–3 Liters of Water" },
+      { id: 14, name: "Hair Care (Saturday: Onion + Shampoo; Wednesday: Shampoo)" },
+      { id: 15, name: "Mewing" },
+      { id: 16, name: "Adequate Sunlight" },
+      { id: 17, name: "Eye Exercises" },
+      { id: 18, name: "Meditation" },
+      { id: 19, name: "Exercise / Workout", hasWorkoutDrawer: true },
+      { id: 20, name: "Adequate Sleep (7.5 hrs, 10:00 PM – 10:20 PM bedtime target)" }
+    ];
+
+    const STUDY_SCHEDULE = {
+      Sunday:    ["1. Math", "2. GK", "3. Ban-1", "4. Science", "5. ICT", "6. Python"],
+      Monday:    ["1. Math", "2. English", "3. Ban-1", "4. Science", "5. ICT", "6. Python"],
+      Tuesday:   ["1. Math", "2. GK", "3. Ban-1", "4. Science", "5. BGS", "6. Python"],
+      Wednesday: ["1. Math", "2. English", "3. Ban-1", "4. BGS", "5. Religion", "6. Python"],
+      Thursday:  ["1. Math", "2. GK", "3. Ban-2", "4. BGS", "5. Religion", "6. Python"],
+      Friday:    ["1. Math Extra", "2. GK", "3. Beyond Books", "4. Python", "5. AI", "6. [Off]"],
+      Saturday:  ["1. Math Extra", "2. English", "3. Ban-2", "4. Religion", "5. Python", "6. AI"]
+    };
+
+    const WORKOUT_SCHEDULE = {
+      Sunday:    { split: "Chest", exercises: ["Deficit Push-up", "Slow Tempo Push-up", "Backpack Plate Press"] },
+      Monday:    { split: "Legs", exercises: ["Bulgarian Split Squat", "Tempo Squat", "Wall Sit"] },
+      Tuesday:   { split: "Shoulder & Back", exercises: ["Pike Push-up", "Water Bottle Lateral Raise", "Backpack Row", "Reverse Snow Angels"] },
+      Wednesday: { split: "Abs", exercises: ["Hollow Body Hold", "Reverse Crunch", "Bicycle Crunches"] },
+      Thursday:  { split: "Arms + Neck", exercises: ["Backpack Curl", "Backpack Overhead Triceps Extension", "Water Bottle Curl Finisher", "Neck Training"] },
+      Friday:    { split: "Rest / Recovery Mode", exercises: ["Active recovery, stretching & chores"] },
+      Saturday:  { split: "Rest / Recovery Mode", exercises: ["Active recovery, grooming & chores"] }
+    };
+
+    const COACH_LINES = {
+      A: [
+        "Grade A dominance! Discipline is compounding while everyone else makes excuses.",
+        "Locked in like a machine. Keep this standard every single day."
+      ],
+      B: [
+        "Grade B is solid, not finished. Push for ninety percent or higher tomorrow.",
+        "Good effort, but average is the enemy of greatness. Tighten up the weak links."
+      ],
+      F: [
+        "Grade F? Wake up! Discipline doesn't care about your feelings. Execute the checklist.",
+        "Slacking today costs tomorrow. Check the boxes, fix your posture, and get to work."
+      ]
+    };
+
+    const STORAGE_KEY = "BRO_PUMP_DISCIPLINE_OS_V1";
+    let currentCoachIndex = 0;
+    let currentScheduleTab = "study";
+
+    /* =========================================================================
+       DATE, PHASE, DAY COUNTER & MIDNIGHT RESET
+       ========================================================================= */
+    function getDateKey(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getDayName(d = new Date()) {
+      return d.toLocaleDateString("en-US", { weekday: "long" });
+    }
+
+    function getPhaseInfo(d = new Date()) {
+      const y = d.getFullYear();
+      const m = d.getMonth(); // 0-indexed: 11 = Dec, 0 = Jan
+      if (y === 2026 && m === 11) {
+        return {
+          badge: "WARM-UP PHASE (Preparation)",
+          sub: `${getDayName(d)}, Dec ${d.getDate()}, 2026`
+        };
+      }
+      const start2027 = new Date(2027, 0, 1);
+      const end2028 = new Date(2028, 0, 1);
+      const todayMidnight = new Date(y, m, d.getDate());
+
+      if (todayMidnight >= start2027 && todayMidnight < end2028) {
+        const diffDays = Math.floor((todayMidnight - start2027) / 86400000) + 1;
+        return {
+          badge: `MAIN JOURNEY: Day ${diffDays} / 365`,
+          sub: `${getDayName(d)}, ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
+        };
+      }
+      return {
+        badge: todayMidnight < start2027 ? "WARM-UP PHASE (Preparation)" : "JOURNEY COMPLETE (365/365)",
+        sub: `${getDayName(d)}, ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
+      };
+    }
+
+    /* =========================================================================
+       TANGAIL PRAYER TIMES & LOCKED WAKE-UP ALARM (30 MIN BEFORE FAJR)
+       ========================================================================= */
+    function getDayOfYear(d = new Date()) {
+      const start = new Date(d.getFullYear(), 0, 0);
+      return Math.floor((d - start) / 86400000);
+    }
+
+    function formatMinutesTo12Hr(totalMins) {
+      let mins = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const hrs24 = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      const period = hrs24 >= 12 ? "PM" : "AM";
+      let hrs12 = hrs24 % 12;
+      if (hrs12 === 0) hrs12 = 12;
+      return `${String(hrs12).padStart(2, "0")}:${String(remMins).padStart(2, "0")} ${period}`;
+    }
+
+    // Tangail, Bangladesh (~24.25° N, 89.92° E, UTC+6) seasonal solar approximation
+    function calculateTangailPrayers(d = new Date()) {
+      const n = getDayOfYear(d);
+      // Seasonal shift across the year (winter solstice around day 355)
+      const seasonalWave = Math.cos((2 * Math.PI * (n - 355)) / 365);
+
+      // Base minutes from 00:00 in Tangail (Bangladesh standard / Hanafi)
+      const fajrMins = 315 - seasonalWave * 24;     // ~05:15 AM in mid-Dec
+      const sunriseMins = 396 - seasonalWave * 20;  // ~06:36 AM in mid-Dec
+      const dhuhrMins = 717 - seasonalWave * 11;    // ~11:57 AM in mid-Dec
+      const asrMins = 939 - seasonalWave * 14;      // ~03:39 PM in mid-Dec (Hanafi)
+      const maghribMins = 1035 - seasonalWave * 21; // ~05:15 PM in mid-Dec
+      const ishaMins = 1115 - seasonalWave * 18;    // ~06:35 PM in mid-Dec
+
+      const wakeUpMins = fajrMins - 30;
+
+      return {
+        fajr: formatMinutesTo12Hr(fajrMins),
+        sunrise: formatMinutesTo12Hr(sunriseMins),
+        dhuhr: formatMinutesTo12Hr(dhuhrMins),
+        asr: formatMinutesTo12Hr(asrMins),
+        maghrib: formatMinutesTo12Hr(maghribMins),
+        isha: formatMinutesTo12Hr(ishaMins),
+        wakeUp: formatMinutesTo12Hr(wakeUpMins)
+      };
+    }
+
+    /* =========================================================================
+       STATE MANAGEMENT & PERSISTENCE
+       ========================================================================= */
+    function createDefaultState() {
+      const todayKey = getDateKey();
+      return {
+        activeDateKey: todayKey,
+        streak: 0,
+        streakFreezes: 2,
+        consecutiveGradeA: 0,
+        primeLevel: 0,
+        todayHabits: {},
+        todayStudySubs: {},
+        todayWorkoutSubs: {},
+        weekendBonus: { roomCleaning: false, laundry: false },
+        submittedToday: false,
+        lastSubmittedScore: 0,
+        lastSubmittedPct: 0,
+        lastSubmittedGrade: "F",
+        history: [] // { date, dayName, score, maxScore, pct, grade }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function checkMidnightReset() {
+      const nowKey = getDateKey();
+      if (state.activeDateKey !== nowKey) {
+        // If yesterday was not submitted and streak > 0, check if freeze can auto-save or reset
+        const prevDate = new Date(state.activeDateKey + "T12:00:00");
+        const wasWeekend = prevDate.getDay() === 5 || prevDate.getDay() === 6;
+        if (!state.submittedToday && state.streak > 0) {
+          if (state.streakFreezes > 0) {
+            state.streakFreezes -= 1;
+            showToast("❄ Midnight Reset: Streak Freeze auto-protected your streak!");
+          } else {
+            state.streak = 0;
+            state.consecutiveGradeA = 0;
+            showToast("Midnight Reset: New day started. Streak reset.");
+          }
+        }
+        state.activeDateKey = nowKey;
+        state.todayHabits = {};
+        state.todayStudySubs = {};
+        state.todayWorkoutSubs = {};
+        state.weekendBonus = { roomCleaning: false, laundry: false };
+        state.submittedToday = false;
+        saveState();
+      }
+    }
+
+    /* =========================================================================
+       SCORING, GRADING & PRIME LEVEL
+       ========================================================================= */
+    function computeScoreData() {
+      let basePoints = 0;
+      HABITS_20.forEach(h => {
+        if (state.todayHabits[h.id]) basePoints += 1;
+      });
+
+      const dayName = getDayName();
+      const isWeekend = dayName === "Friday" || dayName === "Saturday";
+      let bonusPoints = 0;
+      if (isWeekend) {
+        if (state.weekendBonus.roomCleaning) bonusPoints += 1;
+        if (state.weekendBonus.laundry) bonusPoints += 1;
+      }
+
+      const maxPoints = 20 + (isWeekend ? 2 : 0);
+      const totalPoints = basePoints + bonusPoints;
+      const pct = Math.round((totalPoints / 20) * 100);
+
+      let grade = "F";
+      if (pct >= 90) grade = "A";
+      else if (pct >= 70) grade = "B";
+
+      return { basePoints, bonusPoints, totalPoints, maxPoints, pct, grade, isWeekend };
+    }
+
+    function submitDay() {
+      const data = computeScoreData();
+      const todayKey = getDateKey();
+      const dayName = getDayName();
+
+      state.submittedToday = true;
+      state.lastSubmittedScore = data.totalPoints;
+      state.lastSubmittedPct = data.pct;
+      state.lastSubmittedGrade = data.grade;
+
+      // Update streak if at least 14/20 (70%+) or completed habits
+      if (data.totalPoints >= 14) {
+        if (!state.alreadyCountedStreakForDate || state.alreadyCountedStreakForDate !== todayKey) {
+          state.streak += 1;
+          state.alreadyCountedStreakForDate = todayKey;
+        }
+      }
+
+      // Consecutive Grade A -> Prime Level every 30 days
+      if (data.grade === "A") {
+        if (!state.alreadyCountedGradeAForDate || state.alreadyCountedGradeAForDate !== todayKey) {
+          state.consecutiveGradeA += 1;
+          state.alreadyCountedGradeAForDate = todayKey;
+          state.primeLevel = Math.floor(state.consecutiveGradeA / 30);
+        }
+      } else {
+        state.consecutiveGradeA = 0;
+        state.alreadyCountedGradeAForDate = null;
+      }
+
+      const logEntry = {
+        date: todayKey,
+        dayName,
+        score: data.totalPoints,
+        pct: data.pct,
+        grade: data.grade
+      };
+
+      const existingIdx = state.history.findIndex(item => item.date === todayKey);
+      if (existingIdx >= 0) {
+        state.history[existingIdx] = logEntry;
+      } else {
+        state.history.push(logEntry);
+        if (state.history.length > 30) state.history.shift();
+      }
+
+      saveState();
+      renderAll();
+      showToast(`Day Submitted! ${data.totalPoints} PTS (${data.pct}%) — Grade ${data.grade}`);
+      speakBroPump();
+    }
+
+    function activateStreakFreeze() {
+      if (state.streakFreezes > 0) {
+        state.streakFreezes -= 1;
+        saveState();
+        renderHome();
+        showToast("❄ Streak Freeze activated! Shield ready.");
+      }
+    }
+
+    /* =========================================================================
+       RENDERING FUNCTIONS
+       ========================================================================= */
+    function renderHeaderAndFocus() {
+      const now = new Date();
+      const phase = getPhaseInfo(now);
+      const dayName = getDayName(now);
+      const studyBlocks = STUDY_SCHEDULE[dayName] || [];
+      const workout = WORKOUT_SCHEDULE[dayName] || { split: "Rest", exercises: [] };
+
+      let groomingRule = "Standard daily face & hygiene protocol";
+      if (dayName === "Wednesday") groomingRule = "Wednesday Special: Shampoo Hair";
+      if (dayName === "Saturday") groomingRule = "Saturday Special: Onion + Shampoo Hair";
+
+      document.getElementById("phaseBadge").textContent = phase.badge;
+      document.getElementById("dateSubtext").textContent = phase.sub;
+
+      document.getElementById("todayFocusBanner").innerHTML = `
+        <div class="focus-header">
+          <span class="focus-day">⚡ TODAY'S FOCUS — ${dayName.toUpperCase()}</span>
+          <span class="focus-tag">${workout.split.toUpperCase()}</span>
+        </div>
+        <div class="focus-line"><strong>Study:</strong> ${studyBlocks.join(" • ")}</div>
+        <div class="focus-line"><strong>Workout:</strong> ${workout.split} (${workout.exercises.join(", ")})</div>
+        <div class="focus-line"><strong>Grooming:</strong> ${groomingRule}</div>
+      `;
+    }
+
+    function renderHome() {
+      const now = new Date();
+      const prayers = calculateTangailPrayers(now);
+      const scoreData = computeScoreData();
+
+      document.getElementById("streakCountVal").textContent = state.streak;
+      document.getElementById("freezeCountVal").textContent = state.streakFreezes;
+      document.getElementById("useFreezeBtn").disabled = state.streakFreezes <= 0;
+
+      document.getElementById("primeLevelBadge").textContent = `⚡ PRIME LEVEL ${state.primeLevel}`;
+      const primeMod = state.consecutiveGradeA % 30;
+      const primePct = Math.round((primeMod / 30) * 100);
+      document.getElementById("primeProgressText").textContent =
+        `Consecutive Grade A Days: ${primeMod} / 30 to Prime Level ${state.primeLevel + 1}`;
+      document.getElementById("primePercentText").textContent = `${primePct}%`;
+      document.getElementById("primeProgressBar").style.width = `${primePct}%`;
+
+      const displayScore = state.submittedToday ? state.lastSubmittedScore : scoreData.totalPoints;
+      const displayPct = state.submittedToday ? state.lastSubmittedPct : scoreData.pct;
+      const displayGrade = state.submittedToday ? state.lastSubmittedGrade : scoreData.grade;
+
+      document.getElementById("homeScoreVal").textContent = `${displayScore} / 20`;
+      document.getElementById("homePctVal").textContent = `${displayPct}%`;
+      const gradeEl = document.getElementById("homeGradeVal");
+      gradeEl.textContent = displayGrade;
+      gradeEl.className = `stat-val grade-${displayGrade}`;
+
+      document.getElementById("submittedStatusTag").textContent = state.submittedToday ? "✓ SUBMITTED" : "UNSUBMITTED";
+      document.getElementById("submittedStatusTag").style.color = state.submittedToday ? "#10B981" : "var(--gold)";
+
+      // Prayers & Wake-up
+      document.getElementById("lockedWakeTime").textContent = prayers.wakeUp;
+      document.getElementById("prayerTimesGrid").innerHTML = `
+        <div class="prayer-item"><span class="prayer-name">Fajr</span><span class="prayer-val">${prayers.fajr}</span></div>
+        <div class="prayer-item"><span class="prayer-name">Dhuhr</span><span class="prayer-val">${prayers.dhuhr}</span></div>
+        <div class="prayer-item"><span class="prayer-name">Asr</span><span class="prayer-val">${prayers.asr}</span></div>
+        <div class="prayer-item"><span class="prayer-name">Maghrib</span><span class="prayer-val">${prayers.maghrib}</span></div>
+        <div class="prayer-item full-span"><span class="prayer-name">Isha</span><span class="prayer-val">${prayers.isha}</span></div>
+      `;
+
+      updateCoachQuote(displayGrade);
+      drawProgressChart();
+    }
+
+    function updateCoachQuote(grade) {
+      const list = COACH_LINES[grade] || COACH_LINES.F;
+      const line = list[currentCoachIndex % list.length];
+      document.getElementById("broPumpQuote").textContent = line;
+    }
+
+    function cycleCoachLine() {
+      currentCoachIndex += 1;
+      const scoreData = computeScoreData();
+      updateCoachQuote(state.submittedToday ? state.lastSubmittedGrade : scoreData.grade);
+    }
+
+    function renderTasks() {
+      const dayName = getDayName();
+      const studyList = STUDY_SCHEDULE[dayName] || [];
+      const workout = WORKOUT_SCHEDULE[dayName] || { split: "Rest", exercises: [] };
+      const scoreData = computeScoreData();
+
+      document.getElementById("liveTaskScore").textContent = `${scoreData.totalPoints} / 20 PTS`;
+      const liveGradeEl = document.getElementById("liveTaskGrade");
+      liveGradeEl.textContent = `${scoreData.grade} (${scoreData.pct}%)`;
+      liveGradeEl.className = `grade-${scoreData.grade}`;
+
+      const container = document.getElementById("habitsContainer");
+      container.innerHTML = HABITS_20.map(habit => {
+        const checked = !!state.todayHabits[habit.id];
+        let drawerHtml = "";
+
+        if (habit.hasStudyDrawer) {
+          drawerHtml = `
+            <div class="inline-drawer" id="drawer-${habit.id}">
+              <div style="font-size:0.74rem; color:var(--cyan); font-weight:800; margin-bottom:4px;">${dayName} Study Blocks:</div>
+              ${studyList.map((slot, idx) => {
+                const subChecked = !!state.todayStudySubs[`${dayName}-${idx}`];
+                return `
+                  <label class="sub-check-row" onclick="event.stopPropagation()">
+                    <input type="checkbox" ${subChecked ? "checked" : ""} onchange="toggleStudySub('${dayName}-${idx}', this.checked)" />
+                    <span>${slot}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        if (habit.hasWorkoutDrawer) {
+          drawerHtml = `
+            <div class="inline-drawer" id="drawer-${habit.id}">
+              <div style="font-size:0.74rem; color:var(--gold); font-weight:800; margin-bottom:4px;">${dayName} Split: ${workout.split}</div>
+              ${workout.exercises.map((ex, idx) => {
+                const exChecked = !!state.todayWorkoutSubs[`${dayName}-${idx}`];
+                return `
+                  <label class="sub-check-row" onclick="event.stopPropagation()">
+                    <input type="checkbox" ${exChecked ? "checked" : ""} onchange="toggleWorkoutSub('${dayName}-${idx}', this.checked)" />
+                    <span>${ex}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        const expandBtn = (habit.hasStudyDrawer || habit.hasWorkoutDrawer)
+          ? `<button class="expand-toggle" onclick="event.stopPropagation(); toggleDrawer(${habit.id})">LIST ▾</button>`
+          : "";
+
+        return `
+          <div class="habit-item ${checked ? "done" : ""}">
+            <div class="habit-top">
+              <div class="habit-left" onclick="toggleHabit(${habit.id})">
+                <input type="checkbox" class="habit-check" ${checked ? "checked" : ""} onclick="event.stopPropagation(); toggleHabit(${habit.id})" />
+                <span class="habit-num">#${habit.id}</span>
+                <span class="habit-label">${habit.name}</span>
+              </div>
+              <span class="habit-pts">+1 PT</span>
+              ${expandBtn}
+            </div>
+            ${drawerHtml}
+          </div>
+        `;
+      }).join("");
+
+      // Weekend Bonus Card (Friday & Saturday only)
+      const bonusCard = document.getElementById("weekendBonusCard");
+      if (scoreData.isWeekend) {
+        bonusCard.style.display = "block";
+        bonusCard.innerHTML = `
+          <div class="card-title" style="color:var(--gold); margin-bottom:6px;">
+            <span>🌟 WEEKEND BONUS (${dayName.toUpperCase()})</span>
+            <span>+${scoreData.bonusPoints} / +2 PTS</span>
+          </div>
+          <label class="sub-check-row">
+            <input type="checkbox" ${state.weekendBonus.roomCleaning ? "checked" : ""} onchange="toggleWeekendBonus('roomCleaning', this.checked)" />
+            <span>Cleaning Room (+1 Bonus Point)</span>
+          </label>
+          <label class="sub-check-row">
+            <input type="checkbox" ${state.weekendBonus.laundry ? "checked" : ""} onchange="toggleWeekendBonus('laundry', this.checked)" />
+            <span>Laundry / Washing Clothes (+1 Bonus Point)</span>
+          </label>
+        `;
+      } else {
+        bonusCard.style.display = "none";
+      }
+    }
+
+    function toggleHabit(id) {
+      state.todayHabits[id] = !state.todayHabits[id];
+      saveState();
+      renderTasks();
+      renderHome();
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(`drawer-${id}`);
+      if (el) el.classList.toggle("open");
+    }
+
+    function toggleStudySub(key, val) {
+      state.todayStudySubs[key] = val;
+      saveState();
+    }
+
+    function toggleWorkoutSub(key, val) {
+      state.todayWorkoutSubs[key] = val;
+      saveState();
+    }
+
+    function toggleWeekendBonus(key, val) {
+      state.weekendBonus[key] = val;
+      saveState();
+      renderTasks();
+      renderHome();
+    }
+
+    /* =========================================================================
+       SCHEDULE SECTION (STUDY & PHYSIQUE)
+       ========================================================================= */
+    function switchScheduleTab(tab) {
+      currentScheduleTab = tab;
+      document.getElementById("tabStudySplit").classList.toggle("active", tab === "study");
+      document.getElementById("tabPhysiqueSplit").classList.toggle("active", tab === "physique");
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const todayName = getDayName();
+      const daysOrder = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const box = document.getElementById("scheduleContent");
+
+      if (currentScheduleTab === "study") {
+        box.innerHTML = daysOrder.map(day => {
+          const isToday = day === todayName;
+          const slots = STUDY_SCHEDULE[day];
+          return `
+            <div class="day-card ${isToday ? "today-highlight expanded" : ""}" onclick="this.classList.toggle('expanded')">
+              <div class="day-card-head">
+                <span>${day} ${isToday ? '<span style="color:var(--gold); font-size:0.72rem;">(TODAY)</span>' : ""}</span>
+                <span style="color:var(--cyan); font-size:0.75rem;">6 BLOCKS ▾</span>
+              </div>
+              <div class="day-card-detail">
+                ${slots.map(s => `<div style="padding:3px 0; color:var(--text-main);">• ${s}</div>`).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        box.innerHTML = daysOrder.map(day => {
+          const isToday = day === todayName;
+          const w = WORKOUT_SCHEDULE[day];
+          return `
+            <div class="day-card ${isToday ? "today-highlight expanded" : ""}" onclick="this.classList.toggle('expanded')">
+              <div class="day-card-head">
+                <span>${day} — <span style="color:var(--gold);">${w.split}</span></span>
+                <span style="color:var(--cyan); font-size:0.75rem;">EXERCISES ▾</span>
+              </div>
+              <div class="day-card-detail">
+                ${w.exercises.map(ex => `<div style="padding:3px 0; color:var(--text-main);">▸ ${ex}</div>`).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /* =========================================================================
+       PROGRESS CHART (CANVAS)
+       ========================================================================= */
+    function drawProgressChart() {
+      const canvas = document.getElementById("progressChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = 20 + ((h - 48) / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(36, y);
+        ctx.lineTo(w - 16, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#9AA4B5";
+        ctx.font = "11px sans-serif";
+        const labelVal = 100 - i * 25;
+        ctx.fillText(`${labelVal}%`, 4, y + 4);
+      }
+
+      const logs = state.history.slice(-10);
+      if (logs.length === 0) {
+        ctx.fillStyle = "#9AA4B5";
+        ctx.font = "13px sans-serif";
+        ctx.fillText("Submit a day in TASK to plot your score & grade trend.", 95, h / 2);
+        return;
+      }
+
+      const plotW = w - 58;
+      const plotH = h - 48;
+      const stepX = logs.length > 1 ? plotW / (logs.length - 1) : plotW / 2;
+
+      ctx.strokeStyle = "#00E5FF";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      const points = logs.map((entry, idx) => {
+        const x = logs.length > 1 ? 42 + idx * stepX : 42 + plotW / 2;
+        const clampedPct = Math.max(0, Math.min(100, entry.pct));
+        const y = 20 + plotH - (clampedPct / 100) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        return { x, y, entry };
+      });
+      ctx.stroke();
+
+      points.forEach(pt => {
+        ctx.fillStyle = pt.entry.grade === "A" ? "#10B981" : (pt.entry.grade === "B" ? "#F5B800" : "#EF4444");
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#F3F6FA";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText(pt.entry.grade, pt.x - 4, pt.y - 9);
+
+        ctx.fillStyle = "#9AA4B5";
+        ctx.font = "10px sans-serif";
+        ctx.fillText(pt.entry.date.slice(5), pt.x - 14, h - 6);
+      });
+    }
+
+    /* =========================================================================
+       BRO PUMP DEEP ENGLISH VOICE (WEB SPEECH API)
+       ========================================================================= */
+    function activateSoundContext() {
+      initAmbientEngine();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      showToast("⚡ Sound & Speech engine activated!");
+    }
+
+    function speakBroPump() {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis not supported on this browser.");
+        return;
+      }
+      const text = document.getElementById("broPumpQuote").textContent.trim();
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.pitch = 0.65;
+      utter.rate = 0.92;
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en") && /male|david|alex|daniel|george/i.test(v.name))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =========================================================================
+       DARK AMBIENT FOCUS SYNTH (WEB AUDIO API)
+       ========================================================================= */
+    let audioCtx = null;
+    let masterGain = null;
+    let ambientPlaying = false;
+
+    function initAmbientEngine() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      audioCtx = new AudioContextClass();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = parseFloat(document.getElementById("ambientVol").value || "0.28") * 0.25;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 340;
+
+      // Deep dark drone + sub pulse
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "sawtooth";
+      osc1.frequency.value = 55; // A1
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "triangle";
+      osc2.frequency.value = 82.41; // E2
+
+      const lfo = audioCtx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.value = 0.22;
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 110;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      osc1.start();
+      osc2.start();
+      lfo.start();
+    }
+
+    function toggleAmbientAudio() {
+      initAmbientEngine();
+      if (!audioCtx) return;
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      ambientPlaying = !ambientPlaying;
+      const btn = document.getElementById("ambientToggleBtn");
+      const icon = document.getElementById("ambientIcon");
+      const label = document.getElementById("ambientLabel");
+
+      if (ambientPlaying) {
+        masterGain.gain.setTargetAtTime(parseFloat(document.getElementById("ambientVol").value) * 0.25, audioCtx.currentTime, 0.08);
+        btn.classList.add("active");
+        icon.textContent = "🔊";
+        label.textContent = "AMBIENT ON";
+      } else {
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        btn.classList.remove("active");
+        icon.textContent = "🔇";
+        label.textContent = "AMBIENT OFF";
+      }
+    }
+
+    function setAmbientVolume(val) {
+      if (masterGain && audioCtx && ambientPlaying) {
+        masterGain.gain.setTargetAtTime(parseFloat(val) * 0.25, audioCtx.currentTime, 0.05);
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION, BACKUP/RESTORE & MODAL
+       ========================================================================= */
+    function switchSection(secName) {
+      ["home", "task", "schedule", "settings"].forEach(s => {
+        document.getElementById(`sec-${s}`).classList.toggle("active", s === secName);
+        document.getElementById(`nav-${s}`).classList.toggle("active", s === secName);
+      });
+      if (secName === "home") renderHome();
+      if (secName === "task") renderTasks();
+      if (secName === "schedule") renderSchedule();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportBackupJSON() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      document.getElementById("backupTextarea").value = jsonStr;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).catch(() => {});
+      }
+      showToast("JSON backup generated & copied!");
+    }
+
+    function importBackupJSON() {
+      const raw = document.getElementById("backupTextarea").value.trim();
+      if (!raw) {
+        showToast("Paste a valid JSON backup first.");
+        return;
+      }
+      try {
+        const imported = JSON.parse(raw);
+        state = { ...createDefaultState(), ...imported };
+        saveState();
+        renderAll();
+        showToast("✓ Backup restored successfully!");
+      } catch (err) {
+        showToast("Invalid JSON format.");
+      }
+    }
+
+    function openHomeScreenModal() {
+      document.getElementById("a2hsModal").classList.add("open");
+    }
+
+    function closeHomeScreenModal(e) {
+      if (!e || e.target.id === "a2hsModal") {
+        document.getElementById("a2hsModal").classList.remove("open");
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove("show");
+      }, 2800);
+    }
+
+    function renderAll() {
+      checkMidnightReset();
+      renderHeaderAndFocus();
+      renderHome();
+      renderTasks();
+      renderSchedule();
+    }
+
+    // Boot & periodic midnight check every 30s
+    renderAll();
+    setInterval(() => {
+      const prevKey = state.activeDateKey;
+      checkMidnightReset();
+      if (state.activeDateKey !== prevKey) {
+        renderAll();
+      }
+    }, 30000);
+  </script>
+</body>
+</html>
